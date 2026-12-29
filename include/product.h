@@ -1,7 +1,6 @@
-#ifndef ESHOP_STOCK_H
-#define ESHOP_STOCK_H
+#ifndef ESHOP_PRODUCT_H
+#define ESHOP_PRODUCT_H
 
-#include <stddef.h>
 
 #define MAX_NAME 64
 
@@ -13,4 +12,6 @@ typedef struct {
 } Product;
 
 int update_stock(Product *product, int quantity);
+
+
 #endif
