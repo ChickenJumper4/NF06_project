@@ -1,3 +1,27 @@
 .vscode/c_cpp_properties.json
 .vscode/launch.json
 .vscode/settings.json
+# Executables generes
+app
+app.exe
+*.out
+*.exe
+
+# Fichiers objets et artefacts de compilation (GCC / Clang / MSVC)
+*.o
+*.obj
+*.d
+*.ilk
+*.pdb
+*.exp
+*.lib
+
+# Dossiers de build / tests compiles
+build/
+out/
+
+# Fichiers systeme et editeur
+.DS_Store
+Thumbs.db
+*.swp
+*.swo

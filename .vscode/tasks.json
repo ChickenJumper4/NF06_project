@@ -1,0 +1,74 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "build (auto)",
+      "type": "shell",
+      "windows": {
+        "command": "cmd.exe",
+        "args": [
+          "/d",
+          "/c",
+          "where gcc >nul 2>&1 && (gcc -std=c17 -Wall -Wextra -Iinclude src\\*.c -o app.exe) || (where clang >nul 2>&1 && (clang -std=c17 -Wall -Wextra -Iinclude src\\*.c -o app.exe) || (if exist \"C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Auxiliary\\Build\\vcvars64.bat\" (call \"C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Auxiliary\\Build\\vcvars64.bat\" && cl /nologo /std:c17 /W3 /Iinclude src\\*.c /Fe:app.exe) else (echo Aucun compilateur C trouve && exit /b 1)))"
+        ],
+        "options": {
+          "cwd": "${workspaceFolder}"
+        }
+      },
+      "linux": {
+        "command": "sh",
+        "args": [
+          "-c",
+          "if command -v gcc >/dev/null 2>&1; then gcc -std=c17 -Wall -Wextra -Iinclude src/*.c -o app; elif command -v clang >/dev/null 2>&1; then clang -std=c17 -Wall -Wextra -Iinclude src/*.c -o app; else echo \"Aucun compilateur C trouve\"; exit 1; fi"
+        ],
+        "options": {
+          "cwd": "${workspaceFolder}"
+        }
+      },
+      "problemMatcher": "$gcc"
+    },
+    {
+      "label": "run (auto)",
+      "type": "shell",
+      "dependsOn": ["build (auto)"],
+      "windows": {
+        "command": ".\\app.exe",
+        "options": {
+          "cwd": "${workspaceFolder}"
+        }
+      },
+      "linux": {
+        "command": "./app",
+        "options": {
+          "cwd": "${workspaceFolder}"
+        }
+      },
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      }
+    },
+    {
+      "label": "clean (auto)",
+      "type": "shell",
+      "windows": {
+        "command": "cmd.exe",
+        "args": [
+          "/d",
+          "/c",
+          "if exist app.exe del /q app.exe & if exist app.obj del /q app.obj & if exist *.obj del /q *.obj & if exist build rmdir /s /q build"
+        ],
+        "options": {
+          "cwd": "${workspaceFolder}"
+        }
+      },
+      "linux": {
+        "command": "rm",
+        "args": ["-rf", "app", "build", "*.o"],
+        "options": {
+          "cwd": "${workspaceFolder}"
+        }
+      }
+    }
+  ]
+}

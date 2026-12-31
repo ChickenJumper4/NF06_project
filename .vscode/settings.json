@@ -1,0 +1,8 @@
+{
+  "cmake.configureOnOpen": false,
+  "cmake.buildBeforeRun": false,
+  "files.associations": {
+    "*.h": "c",
+    "*.c": "c"
+  }
+}
