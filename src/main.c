@@ -7,8 +7,8 @@
 #include "order.h"
 
 #define NB_PRODUCT 16
-int admin, choice, priority, quantity, running=1;
-float cart_price = 0;
+int admin, choice, priority, quantity, livraison_done, running=1;
+float cart_price = 0, chiffre_affaire = 0;
 char delivery_point[100], product_name[64];
 CartItem *head = NULL;
 
@@ -27,7 +27,8 @@ int main(){
                     "Type 4 to see the price of your cart,\n"
                     "Type 5 to set a priority to the order,\n"
                     "Type 6 to set a delivery point,\n"
-                    "Type 7 to validate your order : ");
+                    "Type 7 to validate your order, \n"
+                    "Type 8 to exit : ");
                 scanf("%d", &choice);
                 if (choice == 1){ // see products categories
                     printf("Categories : \n");
@@ -76,11 +77,13 @@ int main(){
                     scanf("%s", delivery_point);
                 }
                 else if (choice == 7){
-                    enqueue(1, delivery_point, cart_price, priority, NULL); // Example order
+                    enqueue(1, delivery_point, cart_price, priority, NULL); // order
                     while (head->next != NULL) {
                         for (int i = 0; i < NB_PRODUCT; i++) {
                             if (strcmp(product_list[i].name, head->name) == 0) {
                                 update_stock(&product_list[i], head->quantity);
+                                chiffre_affaire += product_list[i].price * head->quantity;
+                                livraison_done += 1;
                                 break;
                             }
                         }
@@ -89,12 +92,35 @@ int main(){
                         free(temp); // Free the memory of the current cart item
                     }
                 }
+                else if (choice == 8){ // exit client mode
+                    while (head != NULL) {
+                        CartItem *temp = head;
+                        head = head->next;
+                        free(temp); // Free the memory of the current cart item
+                    }
+                    break;
+                }
             }
         }
         
         else if (admin == 1){ // mode admin
-            printf("Put the choice");
+            printf("Press 1 to see the total revenue, 2 to see the number of deliveries done, 3 to traiterles livraisons, 4 to exit : ");
             scanf("%d", &choice);
+            while (running){
+                if (choice == 1){ // voir le chiffre d'affaire
+                    printf("Total revenue: %f\n", chiffre_affaire);
+                }
+                else if (choice == 2){ // voir le nombre de livraisons faites
+                    printf("Number of deliveries done: %d\n", livraison_done);
+                }
+                else if (choice == 3){ // traiter les livraisons
+                    printf("Processing deliveries...\n");
+                    // Code to process deliveries goes here
+                }
+                else if (choice == 4){ // exit admin mode
+                    break;
+                }
+            }
         }
         else if (admin == 2){ // fermer le programme
             printf("Exiting the program.\n");
