@@ -7,11 +7,12 @@
 typedef struct {
     char category[MAX_NAME];
     char name[MAX_NAME];
-    int price;
+    float price;
     int stock;
 } Product;
 
 int update_stock(Product *product, int quantity);
+int enough_stock(Product *product, int quantity);
 
 
 #endif
